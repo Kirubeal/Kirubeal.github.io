@@ -95,6 +95,45 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "tag": "Research · Ongoing",
+        "ongoing": true,
+        "compact": false,
+        "date": "Nov 2026 – Present",
+        "title": "Racial disparities in hemophilia mortality",
+        "role": "Investigator",
+        "subtitle": "County-level access to care and US hemophilia deaths · CDC WONDER, 2018–2024",
+        "paragraphs": [
+          "Hemophilia is about as common in Black, White and Hispanic men, yet death certificates record it more often for Black men. The study asks how much of that gap county-level access explains: income, insurance, hematologist supply, distance to a hemophilia treatment center, rurality and Medicaid expansion.",
+          "I built the data pipeline in R: 3,134 counties grouped on each access measure from 11 public sources, and deaths and population pulled from CDC WONDER for 79 county groups through scripted, checked queries. The code and data are public; the analysis will follow once the dataset has been reviewed."
+        ],
+        "chips": [
+          "Epidemiology",
+          "R",
+          "CDC WONDER",
+          "Health equity"
+        ],
+        "website": {
+          "url": "",
+          "label": "",
+          "screenshot": "",
+          "alt": ""
+        },
+        "links": [
+          {
+            "label": "Code and data on GitHub →",
+            "url": "https://github.com/Kirubeal/haemophilia-study"
+          }
+        ],
+        "samples": {
+          "title": "",
+          "note": "",
+          "linkLabel": "",
+          "keyNumbers": [],
+          "slides": []
+        }
+      },
+      {
+        "show": true,
         "tag": "Value Analysis · HEOR",
         "ongoing": false,
         "compact": false,
