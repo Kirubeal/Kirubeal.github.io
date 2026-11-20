@@ -120,8 +120,8 @@ window.SITE_CONTENT = {
         },
         "links": [
           {
-            "label": "https://github.com/Kirubeal/Hemophilia-Mortality-Study",
-            "url": ""
+            "label": "Code and data on GitHub →",
+            "url": "https://github.com/Kirubeal/Hemophilia-Mortality-Study"
           }
         ],
         "samples": {
