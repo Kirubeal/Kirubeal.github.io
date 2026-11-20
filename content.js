@@ -12,7 +12,7 @@ window.SITE_CONTENT = {
     ],
     "photo": "images/headshot.jpg",
     "photoAlt": "Portrait of Kirubeal Getahun in a dark suit and red tie",
-    "resumeFile": "Kirubeal_Getahun_Resume.pdf",
+    "resumeFile": "Kirubeal_Aschalew_Getahun_Resume.pdf",
     "email": "kgetahu3@jh.edu",
     "phone": "",
     "linkedin": "https://www.linkedin.com/in/kirubeal-aschalew-getahun",
@@ -120,8 +120,8 @@ window.SITE_CONTENT = {
         },
         "links": [
           {
-            "label": "Code and data on GitHub →",
-            "url": "https://github.com/Kirubeal/haemophilia-study"
+            "label": "https://github.com/Kirubeal/Hemophilia-Mortality-Study",
+            "url": ""
           }
         ],
         "samples": {
