@@ -618,7 +618,7 @@ window.SITE_CONTENT = {
         "degree": "",
         "meta": "",
         "bullets": [
-          "Co-organizer, Graduate Business of Health Association panel on health financing models.",
+          "Co-organizer, Graduate Healthcare Business Association (GHBA) panel on health financing models.",
           "Director of Events Planning, African Business Club.",
           "Admissions Ambassador, Carey Business School."
         ]
