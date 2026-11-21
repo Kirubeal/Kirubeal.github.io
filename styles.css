@@ -629,3 +629,27 @@ body.editing section[data-section] { position: relative; }
   .contact-art { width: 90%; right: 5%; opacity: .3; }
   .edu-logo { height: 48px; }
 }
+
+/* ---------- Volunteering ---------- */
+.section-volunteer { border-top: 1px solid var(--line); }
+.vol-list { display: grid; gap: 28px; }
+.vol-item {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
+  position: relative; overflow: hidden;
+}
+.vol-item::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #b3261e, var(--gold)); }
+.vol-photo { margin: 0; }
+.vol-photo .sample-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; }
+.vol-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s; }
+.vol-photo .sample-open:hover img { transform: scale(1.02); }
+.vol-photo figcaption { margin-top: 8px; font-size: .85rem; color: var(--muted); }
+.vol-body { display: flex; flex-direction: column; gap: 6px; }
+.vol-body h3 { font-size: 1.45rem; }
+.vol-body .tl-role { margin: 0 0 6px; }
+.vol-body .paras p { color: var(--ink-soft); font-size: .98rem; }
+.vol-body .paras p + p { margin-top: 10px; }
+.vol-body .card-links { margin-top: 10px; }
+@media (max-width: 900px) {
+  .vol-item { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
+}

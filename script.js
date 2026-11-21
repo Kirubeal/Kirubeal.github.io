@@ -32,12 +32,13 @@
     spark: svg('<path d="m12 3 2 5.5 5.5 1.5L14 12l-2 5.5-2-5.5-5.5-2L10 8.5z"/><path d="M19 15v4M17 17h4"/>'),
     flask: svg('<path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.2 15h9.6"/>'),
     flag: svg('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
-    percent: svg('<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>')
+    percent: svg('<path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'),
+    heart: svg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M8.5 11h2l1-2 1.5 4 1-2h1.5"/>')
   };
   const ico = (name, cls = "ico") => (VIS[name] ? `<span class="${cls}" aria-hidden="true">${VIS[name]}</span>` : "");
   // Choose an icon from keywords in a piece of text (first rule that matches wins).
   const pick = (text, rules, fallback = "") => { const t = String(text || ""); for (const [re, name] of rules) if (re.test(t)) return name; return fallback; };
-  const SEC_ICONS = { about: "steth", harme: "clinic", projects: "chart", experience: "pulse", research: "microscope", education: "cap", skills: "sliders", contact: "mail" };
+  const SEC_ICONS = { about: "steth", harme: "clinic", projects: "chart", experience: "pulse", research: "microscope", education: "cap", volunteer: "heart", skills: "sliders", contact: "mail" };
   const STAT_RULES = [[/margin/i, "percent"], [/visit|patient/i, "pulse"], [/staff/i, "users"], [/\bsites?\b/i, "buildings"], [/revenue|growth/i, "trend"], [/NPV|valuation/i, "coin"], [/cost|Medicare|QALY|model/i, "scale"]];
   const HIGHLIGHT_RULES = [[/referral/i, "network"], [/EHR|record/i, "monitor"], [/pric|P&L/i, "tag"], [/scal|site/i, "buildings"]];
   const PROJECT_RULES = [[/BlueHealer|HEOR|value/i, "scale"], [/Gilead|Market Access/i, "pill"], [/Midwest|acquisition|Semifinal/i, "briefcase"], [/Avinah|digital|Venture/i, "phone"], [/Pro Bono|WELI/i, "users"], [/GlowMatch|Product/i, "spark"]];
@@ -52,7 +53,7 @@
       <path class="pulse-growth" pathLength="1" d="M520 46 600 40l80 2 80-12 80-6 80-12M905.3 8.2 920 12l-12.9 8"/>
       <g class="pulse-dots"><circle cx="600" cy="40" r="4"/><circle cx="680" cy="42" r="4"/><circle cx="760" cy="30" r="4"/><circle cx="840" cy="24" r="4"/></g>
     </svg>`;
-  const SECTIONS = ["about", "harme", "projects","experience", "research", "education", "skills", "contact"];
+  const SECTIONS = ["about", "harme", "projects","experience", "research", "education", "volunteer", "skills", "contact"];
   // Edit mode only works on your own computer, never on the published site.
   const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const EDIT = LOCAL && new URLSearchParams(location.search).has("edit");
@@ -301,6 +302,29 @@
     </section>`;
   }
 
+  function renderVolunteer(s) {
+    return `${sectionOpen("volunteer", "section section-volunteer")}
+      <div class="container">
+        ${head("volunteer", "menuLabel", s.menuLabel, s.title)}
+        <div class="vol-list"${listAttr("volunteer.items", "+ Add volunteer work")}>${items(s.items).map(({ it, i }) => {
+          const P = "volunteer.items." + i;
+          const linkItems = items(it.links).filter(({ it: l }) => EDIT || (has(l.label) && has(l.url)));
+          return `
+          <article${entry(P, it, "vol-item")}>
+            ${has(it.photo) || EDIT ? `<figure class="vol-photo"><button type="button" class="sample-open" data-full="${esc(it.photo)}" data-caption="${esc(it.caption || it.organization)}">${img(P + ".photo", it.photo, it.photoAlt, 'loading="lazy" ')}</button>${T("figcaption", P + ".caption", it.caption, "", "Photo caption (optional)")}</figure>` : ""}
+            <div class="vol-body">
+              ${T("span", P + ".date", it.date, "card-date", "Date")}
+              ${T("h3", P + ".organization", it.organization, "", "Organization")}
+              ${T("p", P + ".role", it.role, "tl-role", "Your role (optional)")}
+              ${strList("div", "p", P + ".paragraphs", it.paragraphs, "paras", "+ Add paragraph")}
+              <div class="card-links"${listAttr(P + ".links", "+ Add link")}>${linkItems.map(({ it: l, i: j }) => `<a class="card-link" href="${esc(l.url || "#")}"${ext(l.url)}${entry(`${P}.links.${j}`, l)}><span${EDIT ? ` data-edit="${P}.links.${j}.label" data-ph="Link text"` : ""}>${esc(l.label)}</span></a>`).join("")}</div>
+            </div>
+          </article>`;
+        }).join("")}</div>
+      </div>
+    </section>`;
+  }
+
   function renderSkills(s) {
     return `${sectionOpen("skills", "section section-alt")}
       <div class="container">
@@ -363,6 +387,7 @@
     if (shown(c.experience)) parts.push(renderExperience(c.experience));
     if (shown(c.research)) parts.push(renderCards("research", c.research, true, "title", "role", "+ Add research entry"));
     if (shown(c.education)) parts.push(renderCards("education", c.education, false, "school", "degree", "+ Add education entry"));
+    if (shown(c.volunteer)) parts.push(renderVolunteer(c.volunteer));
     if (shown(c.skills)) parts.push(renderSkills(c.skills));
     if (shown(c.contact)) parts.push(renderContact(c.contact, p));
     document.getElementById("main").innerHTML = parts.join("");

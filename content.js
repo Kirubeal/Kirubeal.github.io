@@ -625,6 +625,32 @@ window.SITE_CONTENT = {
       }
     ]
   },
+  "volunteer": {
+    "show": true,
+    "menuLabel": "Volunteering",
+    "title": "Giving back",
+    "items": [
+      {
+        "show": true,
+        "organization": "Meals on Wheels of Central Maryland",
+        "role": "Volunteer with the Graduate Healthcare Business Association (GHBA), Carey Business School",
+        "date": "Nov 2026",
+        "paragraphs": [
+          "Ahead of Thanksgiving, our GHBA group spent its monthly social at Meals on Wheels of Central Maryland, which serves about 5,000 meals a day across the region.",
+          "Together we boxed 470 meals and sealed 480 loaves of bread, and got a close look at the operations behind daily meal delivery."
+        ],
+        "photo": "images/volunteer-meals-on-wheels.jpg",
+        "photoAlt": "GHBA volunteers in red aprons and hairnets in front of the Meals on Wheels of Central Maryland service-area map",
+        "caption": "GHBA volunteers at Meals on Wheels of Central Maryland, November 2026",
+        "links": [
+          {
+            "label": "GHBA on LinkedIn →",
+            "url": "https://www.linkedin.com/company/ghba-careybusinessschool/"
+          }
+        ]
+      }
+    ]
+  },
   "skills": {
     "show": true,
     "menuLabel": "Skills",
