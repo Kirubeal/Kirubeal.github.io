@@ -25,8 +25,8 @@ window.SITE_CONTENT = {
       "label": "patient visits at the clinic I founded"
     },
     {
-      "value": "~40%",
-      "label": "revenue growth over the clinic's first-year levels"
+      "value": "+56%",
+      "label": "clinic revenue growth in two years, to ETB 20M"
     },
     {
       "value": "Medicare",
@@ -43,7 +43,7 @@ window.SITE_CONTENT = {
     "title": "Physician-entrepreneur on the business side of care",
     "paragraphs": [
       "I trained as a doctor at Jimma University in Ethiopia and spent 4.5 years in clinical practice and healthcare management: in private clinics in Addis Ababa and rural Hasasa, then running emergency operations at Ginnir General Hospital. Along the way I saw how independent practices actually run (staffing, supplies, pricing and patient flow) and why a model that works in the city often breaks down in a rural town.",
-      "In 2023 I put that to work and founded Harme Clinic, which I ran for three years (case study below).",
+      "In 2023 I put that to work and founded Harme Medium Clinic, which I ran for three years (case study below).",
       "At Johns Hopkins I'm adding formal training in public health and business, and using it on a cost-effectiveness model for a medical device startup, plus a pharma launch plan and an acquisition valuation in case competitions. My focus is healthcare strategy, market access and HEOR, from US health systems to global health."
     ],
     "note": "Languages: English, Amharic (native), Afan Oromo."
@@ -59,18 +59,18 @@ window.SITE_CONTENT = {
         "tag": "Venture · Ongoing",
         "ongoing": true,
         "compact": false,
-        "date": "Nov 2026 – Present",
+        "date": "Oct 2026 – Present",
         "title": "Avinah Health",
-        "role": "Medical Partner & Lead, Market Access and Strategy",
-        "subtitle": "AI-supported, mobile-first health platform for African health systems",
+        "role": "Medical Partner and Liaison",
+        "subtitle": "AI-powered integrated health systems tool, built with Johns Hopkins colleagues",
         "paragraphs": [
-          "Built for rural Ethiopian clinics, where patient records are on paper and lab results often arrive after the patient has left. Avinah is designed to run offline on ordinary phones; its patient app is in beta.",
-          "I’m the clinical lead and lead market access and strategy: which health systems to approach and how to prove value in a pilot. It’s a team effort; a Carey teammate leads the technology."
+          "Built for rural Ethiopian clinics, where patient records are on paper and lab results often arrive after the patient has left. Avinah is an EHR with diagnostic support, designed to run offline on ordinary phones, and is now in pilot.",
+          "I lead market research and partner sourcing: which health systems to approach and how to prove value in the pilot. It’s a team effort with Johns Hopkins colleagues; a Carey teammate leads the technology."
         ],
         "chips": [
           "Digital health",
-          "Market access",
-          "Strategy",
+          "Market research",
+          "Partner sourcing",
           "FHIR / DHIS2"
         ],
         "website": {
@@ -138,12 +138,12 @@ window.SITE_CONTENT = {
         "ongoing": false,
         "compact": false,
         "date": "Sep – Oct 2026",
-        "title": "BlueHealer value analysis dossier",
-        "role": "",
-        "subtitle": "Baltimore medical device startup · Health Innovation and Evaluation",
+        "title": "Blue Healer value analysis dossier",
+        "role": "Team Consultant",
+        "subtitle": "Johns Hopkins-affiliated medtech startup · Carey team consulting project",
         "paragraphs": [
-          "BlueHealer’s implant aims to save the limbs of patients with chronic limb-threatening ischemia who would otherwise face amputation (about 150,000 non-traumatic lower-limb amputations a year in the US).",
-          "The implant came out roughly cost-neutral against amputation, with a large quality-of-life gain: +0.83 QALYs and +$83,708 net monetary benefit per patient in my Monte Carlo model (modeled estimates, Medicare basis). I also wrote the competitor analysis and the 6-month to 5-year earnings projections for the pitch."
+          "Blue Healer’s implant aims to save the limbs of patients with chronic limb-threatening ischemia who would otherwise face amputation (about 150,000 non-traumatic lower-limb amputations a year in the US).",
+          "My Monte Carlo model showed the implant saving money against amputation, with +0.83 QALYs and +$83,708 net monetary benefit per patient (modeled estimates, Medicare basis), but not against rival devices. That insight drove our repricing advice. I also built the financial projections and competitor pricing for the dossier, which the startup now uses."
         ],
         "chips": [
           "Monte Carlo",
@@ -159,8 +159,8 @@ window.SITE_CONTENT = {
         },
         "links": [],
         "samples": {
-          "title": "Work samples: BlueHealer value analysis",
-          "note": "Modeled estimates, not observed outcomes. Basis: Medicare FY2026 IPPS payments, a three-year horizon, six treatment pathways and a $100,000-per-QALY threshold. Almost all of the benefit comes from the QALY gain, which is why net monetary benefit stays positive in every draw even though the implant is cheaper in only 69% of draws.",
+          "title": "Work samples: Blue Healer value analysis",
+          "note": "Modeled estimates, not observed outcomes. Basis: Medicare FY2026 IPPS payments, a three-year horizon, six treatment pathways and a $100,000-per-QALY threshold. Most of the benefit comes from the QALY gain, so net monetary benefit stays positive in every draw; on cost alone, the implant is cheaper than amputation in 69% of draws.",
           "linkLabel": "See the model findings ↓",
           "keyNumbers": [
             {
@@ -176,8 +176,8 @@ window.SITE_CONTENT = {
               "label": "net monetary benefit per patient at $100,000/QALY, positive in 100% of draws"
             },
             {
-              "value": "Cost-neutral",
-              "label": "vs. amputation on total cost; cheaper in only 69% of draws, so the model does not support a savings claim"
+              "value": "69%",
+              "label": "of draws where the implant cost less than amputation; it did not beat rival devices on cost, which led to our repricing advice"
             }
           ],
           "slides": [
@@ -186,7 +186,7 @@ window.SITE_CONTENT = {
               "title": "Competitor comparison",
               "subtitle": "From my competitor analysis",
               "caption": "Competitor comparison across limb-salvage options",
-              "alt": "Slide: BlueHealer compared with lengthening and external frames",
+              "alt": "Slide: Blue Healer compared with lengthening and external frames",
               "show": false
             }
           ]
@@ -197,9 +197,9 @@ window.SITE_CONTENT = {
         "tag": "Pro Bono Consulting",
         "ongoing": false,
         "compact": false,
-        "date": "Sep – Dec 2026",
+        "date": "Sep 2026 – Present",
         "title": "WELI market assessment and growth strategy",
-        "role": "",
+        "role": "Project Manager",
         "subtitle": "Society for Pediatric Anesthesia · Carey Pro Bono Consulting Hub",
         "paragraphs": [
           "WELI, the society's Women's Empowerment and Leadership Initiative, runs a mentorship program for pediatric anesthesiologists. I'm project manager for a five-person team building its growth strategy.",
@@ -346,7 +346,7 @@ window.SITE_CONTENT = {
         "subtitle": "Pharma acquisition and product-line case · Team of four",
         "paragraphs": [
           "Should a biotech acquire a struggling antithrombotic drug for peripheral artery disease? We said yes, on conditions: $500K upfront plus a 5% royalty, worth about +$2.3M in modeled NPV, with quarterly gates to stop spending if demand fell short.",
-          "I built the prediction model and presented the commercial strategy, the 12-month roadmap and the risk plan."
+          "I built the team’s acquisition model and presented the commercial strategy, the 12-month roadmap and the risk plan."
         ],
         "chips": [
           "Deal valuation",
@@ -402,12 +402,12 @@ window.SITE_CONTENT = {
   },
   "harme": {
     "show": true,
-    "menuLabel": "Harme Clinic",
+    "menuLabel": "Harme Medium Clinic",
     "logo": "images/harme-logo.webp",
-    "logoAlt": "Harme Clinic (Kilinika Harmee) logo",
+    "logoAlt": "Harme Medium Clinic (Kilinika Harmee) logo",
     "label": "Case study",
-    "title": "Building Harme Clinic",
-    "intro": "A maternal and child health practice in Delo-Sebro, a remote area of Ethiopia. I founded it in 2023 as majority shareholder and ran it as executive and medical director until 2026.",
+    "title": "Building Harme Medium Clinic",
+    "intro": "A maternal and child health practice with two sites in Delo-Sebro, a remote area of Ethiopia. I founded it in 2023 and ran it as founder and executive director (full-time from February 2024) until May 2026, and I keep a 51% stake in the first site, now run by an operating partner.",
     "stats": [
       {
         "value": "1 → 2",
@@ -422,33 +422,41 @@ window.SITE_CONTENT = {
         "label": "cumulative patient visits"
       },
       {
-        "value": "35–40%",
-        "label": "annual pre-tax margin (2025–2026) during ~40% revenue growth"
+        "value": "13% → 51%",
+        "label": "EBITDA margin in two years, as revenue grew 56% to ETB 20M"
       }
     ],
     "highlights": [
       {
-        "title": "A referral network",
-        "text": "Became the referral point for three nearby health centers, and negotiated the supplier, equipment and employer contracts."
+        "title": "Reading demand first",
+        "text": "Before opening, I assessed demand with health officers, elders, patients and clinicians. No nearby center had a working microscope."
       },
       {
-        "title": "The area's first EHR",
-        "text": "Selected and rolled out electronic health records, then used visit data to decide where to invest."
+        "title": "Financing the first site",
+        "text": "Financed the ETB 4.8M first site at zero interest (a loan, savings and supplier notes repaid in six months) and recovered the investment in seven months."
       },
       {
         "title": "Pricing and the P&L",
-        "text": "Set service prices and owned the P&L: revenue up about 40% over first-year levels, with an annual pre-tax margin of 35–40% in 2025 and 2026."
+        "text": "Priced for a fully out-of-pocket market, balancing margin and patient access. Revenue rose 56% in two years to ETB 20M and EBITDA margin from 13% to 51%, at ETB 1,270 revenue and ETB 525 EBITDA per visit."
       },
       {
-        "title": "Scaling to two sites",
-        "text": "Grew from 1 to 2 sites and from 6 to 17 paid staff, with 41,000+ cumulative patient visits."
+        "title": "The area's first EHR",
+        "text": "Put ETB 985K of an ETB 12M expansion into the area's first electronic health records, raising capacity 80% to 50 patients a day, then used visit data (41% under-five, 39% prenatal) to refocus services."
+      },
+      {
+        "title": "A referral network",
+        "text": "Became the referral point for three nearby health centers, and negotiated the supplier, equipment, referral and employer contracts."
+      },
+      {
+        "title": "Scaling, then selling a site",
+        "text": "Grew from one site and 6 staff to two sites and 17 staff, with 41,000+ visits as the area's only lab and imaging provider. After restaffing and repricing the second site, I sold it for ETB 12.2M, recovering its cost."
       }
     ],
     "photos": [
       {
         "image": "images/harme-exterior.jpg",
-        "caption": "Harme Clinic, Delo-Sebro",
-        "alt": "Harme Clinic building in Delo-Sebro with its sign over the entrance"
+        "caption": "Harme Medium Clinic, Delo-Sebro",
+        "alt": "Harme Medium Clinic building in Delo-Sebro with its sign over the entrance"
       },
       {
         "image": "images/harme-community.jpg",
@@ -463,25 +471,25 @@ window.SITE_CONTENT = {
       {
         "image": "images/harme-team.jpg",
         "caption": "Part of the team",
-        "alt": "Members of the Harme Clinic team"
+        "alt": "Members of the Harme Medium Clinic team"
       }
     ],
     "labLabel": "In-house lab",
     "labPhotos": [
       {
         "image": "images/harme-chemistry.jpg",
-        "caption": "Harme Clinic lab: chemistry analyzer",
-        "alt": "Chemistry analyzer in the Harme Clinic lab"
+        "caption": "Harme Medium Clinic lab: chemistry analyzer",
+        "alt": "Chemistry analyzer in the Harme Medium Clinic lab"
       },
       {
         "image": "images/harme-hematology.jpg",
-        "caption": "Harme Clinic lab: blood-count analyzer",
-        "alt": "Blood-count analyzer in the Harme Clinic lab"
+        "caption": "Harme Medium Clinic lab: blood-count analyzer",
+        "alt": "Blood-count analyzer in the Harme Medium Clinic lab"
       },
       {
         "image": "images/harme-microscope.jpg",
-        "caption": "Harme Clinic lab: microscopy",
-        "alt": "Microscope in the Harme Clinic lab"
+        "caption": "Harme Medium Clinic lab: microscopy",
+        "alt": "Microscope in the Harme Medium Clinic lab"
       }
     ]
   },
@@ -494,11 +502,12 @@ window.SITE_CONTENT = {
         "show": true,
         "dates": "Feb 2023 – May 2026",
         "place": "Delo-Sebro, Ethiopia",
-        "organization": "Harme Clinic",
-        "role": "Founder, Executive Director & Medical Director · Majority Shareholder (51%)",
+        "organization": "Harme Medium Clinic",
+        "role": "Founder and Executive Director (full-time from Feb 2024)",
         "bullets": [
-          "Grew a private maternal and child health clinic from 1 to 2 sites and from 6 to 17 staff, with 41,000+ patient visits.",
-          "Owned the P&L and pricing. Built a referral network with three health centers and the area's first EHR."
+          "Grew a rural maternal and child health clinic from one site and 6 staff to two sites, 17 staff and 41,000+ visits.",
+          "Held P&L accountability: revenue +56% in two years to ETB 20M; EBITDA margin from 13% to 51%.",
+          "Sold the second site for ETB 12.2M, recovering its cost; kept a 51% stake in the first under an operating partner."
         ],
         "lessonsTitle": "",
         "lessons": [],
@@ -514,9 +523,10 @@ window.SITE_CONTENT = {
         "organization": "Ginnir General Hospital",
         "role": "General Practitioner / Emergency Operations Coordinator",
         "bullets": [
-          "Raised emergency department compliance with national standards from 31% to 60%, cutting wait times from 10–15 minutes to 6.",
-          "Led infection-control and quality improvement across 13 departments, and coordinated a 22-member Rapid Response Team.",
-          "Coordinated a multi-partner cholera response that treated 2,200 patients in about two months (0.4% case fatality rate), and presented the results to regional health officials."
+          "Drove emergency department efficiency with a 15-member team: compliance with national standards from 31% to 60%, and waits cut from 10–15 minutes to 6.",
+          "Led the multi-partner cholera response: 2,200 patients treated at a 0.4% case fatality rate, with the outbreak contained in two months.",
+          "Coordinated a 22-member Rapid Response Team and vaccination campaigns, and presented results to zone senior leadership.",
+          "Saw up to 120 patients a day, and led infection-control and quality improvement across 13 departments."
         ],
         "lessonsTitle": "",
         "lessons": [],
@@ -592,11 +602,11 @@ window.SITE_CONTENT = {
         "school": "Johns Hopkins University",
         "logo": "images/jhu-logo.svg",
         "logoAlt": "Johns Hopkins University logo",
-        "degree": "MPH, Bloomberg School of Public Health · MBA, Carey Business School",
+        "degree": "MBA, Carey Business School · MPH, Bloomberg School of Public Health (both STEM-designated)",
         "meta": "Baltimore, MD · Expected May 2028",
         "bullets": [
-          "GPA 3.82. $80,000 MPH/MBA Merit Scholarship.",
-          "Coursework: Health Innovation and Evaluation, Marketing Management, Accounting & Financial Reporting, Epidemiology, Public Health Policy. In progress: Biostatistics (R), Data Visualization."
+          "GPA 3.82. $80,000 MPH/MBA Merit Scholarship. Certificate in Global Health Economics in progress.",
+          "Coursework: Corporate Finance, Accounting & Financial Reporting, Microeconomics, Health Innovation and Evaluation, Marketing Management, Epidemiology, Public Health Policy. In progress: Biostatistics (R), Data Visualization."
         ]
       },
       {
@@ -678,14 +688,16 @@ window.SITE_CONTENT = {
       {
         "name": "Methods",
         "items": [
-          "Monte Carlo modeling (BlueHealer, Gilead)",
-          "Cost-effectiveness, QALYs and NMB (BlueHealer)",
+          "Budgeting & forecasting (Harme)",
+          "Unit economics & pricing (Harme)",
+          "Monte Carlo modeling (Blue Healer, Gilead)",
+          "Cost-effectiveness, QALYs and NMB (Blue Healer)",
           "NPV & scenario analysis (Midwest)",
           "Logistic regression (MD thesis)",
           "Market sizing",
           "Survey design (MD thesis, WELI)",
           "Stakeholder interviews (WELI)",
-          "Competitive analysis (BlueHealer, GlowMatch)"
+          "Competitive analysis (Blue Healer, GlowMatch)"
         ]
       },
       {

@@ -40,8 +40,8 @@
   const pick = (text, rules, fallback = "") => { const t = String(text || ""); for (const [re, name] of rules) if (re.test(t)) return name; return fallback; };
   const SEC_ICONS = { about: "steth", harme: "clinic", projects: "chart", experience: "pulse", research: "microscope", education: "cap", volunteer: "heart", skills: "sliders", contact: "mail" };
   const STAT_RULES = [[/margin/i, "percent"], [/visit|patient/i, "pulse"], [/staff/i, "users"], [/\bsites?\b/i, "buildings"], [/revenue|growth/i, "trend"], [/NPV|valuation/i, "coin"], [/cost|Medicare|QALY|model/i, "scale"]];
-  const HIGHLIGHT_RULES = [[/referral/i, "network"], [/EHR|record/i, "monitor"], [/pric|P&L/i, "tag"], [/scal|site/i, "buildings"]];
-  const PROJECT_RULES = [[/BlueHealer|HEOR|value/i, "scale"], [/Gilead|Market Access/i, "pill"], [/Midwest|acquisition|Semifinal/i, "briefcase"], [/Avinah|digital|Venture/i, "phone"], [/Pro Bono|WELI/i, "users"], [/GlowMatch|Product/i, "spark"]];
+  const HIGHLIGHT_RULES = [[/financ|interest|loan/i, "coin"], [/demand|microscope/i, "microscope"], [/referral/i, "network"], [/EHR|record/i, "monitor"], [/pric|P&L/i, "tag"], [/scal|site/i, "buildings"]];
+  const PROJECT_RULES = [[/Blue ?Healer|HEOR|value/i, "scale"], [/Gilead|Market Access/i, "pill"], [/Midwest|acquisition|Semifinal/i, "briefcase"], [/Avinah|digital|Venture/i, "phone"], [/Pro Bono|WELI/i, "users"], [/GlowMatch|Product/i, "spark"]];
   const EXP_RULES = [[/Founder/i, "clinic"], [/Hospital|Emergency/i, "pulse"], [/Practitioner|Clinic/i, "steth"]];
   const CARD_RULES = [[/leader/i, "flag"], [/nutrition|thesis|child/i, "microscope"], [/quant|training|statist/i, "chart"]];
   const SKILL_RULES = [[/\bAI\b/, "spark"], [/tool/i, "chart"], [/method/i, "flask"], [/leader/i, "flag"]];
