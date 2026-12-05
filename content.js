@@ -157,7 +157,16 @@ window.SITE_CONTENT = {
           "screenshot": "",
           "alt": ""
         },
-        "links": [],
+        "links": [
+          {
+            "label": "Try the hospital targeting decision tree →",
+            "url": "https://kirubealgetahun.com/decision-tree/"
+          },
+          {
+            "label": "Decision tree code on GitHub →",
+            "url": "https://github.com/Kirubeal/decision-tree"
+          }
+        ],
         "samples": {
           "title": "Work samples: Blue Healer value analysis",
           "note": "Modeled estimates, not observed outcomes. Basis: Medicare FY2026 IPPS payments, a three-year horizon, six treatment pathways and a $100,000-per-QALY threshold. Most of the benefit comes from the QALY gain, so net monetary benefit stays positive in every draw; on cost alone, the implant is cheaper than amputation in 69% of draws.",
