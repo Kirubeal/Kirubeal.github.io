@@ -21,12 +21,14 @@
 </head>
 <body>
   <!-- All text, photos and entries come from content.js. To edit, double-click "Open editor.cmd" (or add ?edit to the address). -->
+  <!-- Keyboard users can jump past the side menu; hidden until they press Tab. -->
+  <a class="skip-link" href="#main">Skip to content</a>
   <button class="menu-btn" type="button" aria-label="Open menu"><span></span><span></span><span></span></button>
   <div class="menu-scrim"></div>
   <aside class="sidebar" id="sidebar"></aside>
 
   <div class="site">
-    <main id="main"></main>
+    <main id="main" tabindex="-1"></main>
     <footer class="footer" id="footer"></footer>
   </div>
 
