@@ -45,10 +45,10 @@ window.SITE_CONTENT = {
       "I trained as a doctor at Jimma University in Ethiopia and spent 4.5 years in clinical practice and healthcare management: in private clinics in Addis Ababa and rural Hasasa, then running emergency operations at Ginnir General Hospital. Along the way I saw how independent practices actually run (staffing, supplies, pricing and patient flow) and why a model that works in the city often breaks down in a rural town.",
       "In 2023 I put that to work and founded Harme Medium Clinic, which I ran for three years (see the clinic case study)."
     ],
-    "whyTitle": "Why the MBA",
+    "whyTitle": "Why the MBA and the MPH",
     "whyParagraphs": [
       "What interested me more and more as a doctor was the business behind the care: whether a community will pay for a service, and what it should cost. At Harme I answered those questions with no business training. Asking the community first got the first site right. For the second, I assumed what worked in one town would work in the next, and when it underperformed I had to restaff and reprice it.",
-      "I made those calls largely on instinct. I chose the MBA to learn to make them with evidence, with finance and strategy at Carey alongside public health at the Bloomberg School. I'm already using both: a cost-effectiveness model for a medical device startup, plus a pharma launch plan and an acquisition valuation in case competitions. My focus is healthcare strategy, market access and HEOR, from US health systems to global health."
+      "I made those calls largely on instinct. At Johns Hopkins I'm learning to make them with evidence: the MBA for the business of health, the MPH to keep the public good in mind. I'm already using both on a cost-effectiveness model for a medical device startup, plus a pharma launch plan and an acquisition valuation in case competitions. My focus is healthcare strategy, market access and HEOR, from US health systems to global health."
     ],
     "note": "Languages: English, Amharic (native), Afan Oromo."
   },
