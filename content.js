@@ -43,7 +43,7 @@ window.SITE_CONTENT = {
     "title": "Physician-entrepreneur on the business side of care",
     "paragraphs": [
       "I trained as a doctor at Jimma University in Ethiopia and spent 4.5 years in clinical practice and healthcare management: in private clinics in Addis Ababa and rural Hasasa, then running emergency operations at Ginnir General Hospital. Along the way I saw how independent practices actually run (staffing, supplies, pricing and patient flow) and why a model that works in the city often breaks down in a rural town.",
-      "In 2023 I put that to work and founded Harme Medium Clinic, which I ran for three years (case study below).",
+      "In 2023 I put that to work and founded Harme Medium Clinic, which I ran for three years (see the clinic case study).",
       "At Johns Hopkins I'm adding formal training in public health and business, and using it on a cost-effectiveness model for a medical device startup, plus a pharma launch plan and an acquisition valuation in case competitions. My focus is healthcare strategy, market access and HEOR, from US health systems to global health."
     ],
     "note": "Languages: English, Amharic (native), Afan Oromo."
@@ -56,6 +56,7 @@ window.SITE_CONTENT = {
     "items": [
       {
         "show": true,
+        "featured": false,
         "tag": "Venture · Ongoing",
         "ongoing": true,
         "compact": false,
@@ -63,6 +64,7 @@ window.SITE_CONTENT = {
         "title": "Avinah Health",
         "role": "Medical Partner and Liaison",
         "subtitle": "AI-powered integrated health systems tool, built with Johns Hopkins colleagues",
+        "summary": "",
         "paragraphs": [
           "Built for rural Ethiopian clinics, where patient records are on paper and lab results often arrive after the patient has left. Avinah is an EHR with diagnostic support, designed to run offline on ordinary phones, and is now in pilot.",
           "I lead market research and partner sourcing: which health systems to approach and how to prove value in the pilot. It’s a team effort with Johns Hopkins colleagues; a Carey teammate leads the technology."
@@ -95,6 +97,7 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "featured": false,
         "tag": "Research · Ongoing",
         "ongoing": true,
         "compact": false,
@@ -102,6 +105,7 @@ window.SITE_CONTENT = {
         "title": "Racial disparities in hemophilia mortality",
         "role": "Investigator",
         "subtitle": "County-level access to care and US hemophilia deaths · CDC WONDER, 2018–2024",
+        "summary": "",
         "paragraphs": [
           "Hemophilia is about as common in Black, White and Hispanic men, yet death certificates record it more often for Black men. The study asks how much of that gap county-level access explains: income, insurance, hematologist supply, distance to a hemophilia treatment center, rurality and Medicaid expansion.",
           "I built the data pipeline in R: 3,134 counties grouped on each access measure from 11 public sources, and deaths and population pulled from CDC WONDER for 79 county groups through scripted, checked queries. The code and data are public; the analysis will follow once the dataset has been reviewed."
@@ -134,6 +138,7 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "featured": true,
         "tag": "Value Analysis · HEOR",
         "ongoing": false,
         "compact": false,
@@ -141,6 +146,7 @@ window.SITE_CONTENT = {
         "title": "Blue Healer value analysis dossier",
         "role": "Team Consultant",
         "subtitle": "Johns Hopkins-affiliated medtech startup · Carey team consulting project",
+        "summary": "My Monte Carlo model showed the implant saving money against amputation, with +0.83 QALYs and +$83,708 net monetary benefit per patient (modeled estimates, Medicare basis), but not against rival devices.",
         "paragraphs": [
           "Blue Healer’s implant aims to save the limbs of patients with chronic limb-threatening ischemia who would otherwise face amputation (about 150,000 non-traumatic lower-limb amputations a year in the US).",
           "My Monte Carlo model showed the implant saving money against amputation, with +0.83 QALYs and +$83,708 net monetary benefit per patient (modeled estimates, Medicare basis), but not against rival devices. That insight drove our repricing advice. I also built the financial projections and competitor pricing for the dossier, which the startup now uses."
@@ -203,6 +209,7 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "featured": false,
         "tag": "Pro Bono Consulting",
         "ongoing": false,
         "compact": false,
@@ -210,6 +217,7 @@ window.SITE_CONTENT = {
         "title": "WELI market assessment and growth strategy",
         "role": "Project Manager",
         "subtitle": "Society for Pediatric Anesthesia · Carey Pro Bono Consulting Hub",
+        "summary": "",
         "paragraphs": [
           "WELI, the society's Women's Empowerment and Leadership Initiative, runs a mentorship program for pediatric anesthesiologists. I'm project manager for a five-person team building its growth strategy.",
           "I lead the distribution-channel analysis: how WELI recruits members and delivers its program. I also designed and launched the non-member survey."
@@ -245,6 +253,7 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "featured": false,
         "tag": "Product Launch",
         "ongoing": false,
         "compact": false,
@@ -252,6 +261,7 @@ window.SITE_CONTENT = {
         "title": "GlowMatch",
         "role": "",
         "subtitle": "Carey Marketing Management team project",
+        "summary": "",
         "paragraphs": [
           "GlowMatch matches people with beauty products based on their skin, hair, lifestyle and budget. Our team launched the beta site. I ran the competitor and SWOT analysis behind its positioning."
         ],
@@ -282,6 +292,7 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "featured": true,
         "tag": "Case Competition · Market Access",
         "ongoing": false,
         "compact": false,
@@ -289,6 +300,7 @@ window.SITE_CONTENT = {
         "title": "Gilead Pharma Case Competition",
         "role": "",
         "subtitle": "Medical Affairs launch plan for an AML therapy · Team of four",
+        "summary": "A tiered, payer-weighted launch plan for an AML therapy. I built the simulation (20,000 launches per plan) and the hypothesis tree that structured our analysis.",
         "paragraphs": [
           "Ten months before the FDA decision, how should Medical Affairs win 14 of 20 priority health systems and 18 of 20 payers within a year of launch? We recommended a tiered, payer-weighted launch.",
           "Why payers: the hospital goal was nearly safe (met in 98% of simulated launches), but the payer goal was met in only 26%, so payer coverage would decide the launch. I built that simulation (20,000 launches per plan) and the hypothesis tree that structured our analysis."
@@ -346,6 +358,7 @@ window.SITE_CONTENT = {
       },
       {
         "show": true,
+        "featured": true,
         "tag": "Case Competition · Semifinalist",
         "ongoing": false,
         "compact": false,
@@ -353,6 +366,7 @@ window.SITE_CONTENT = {
         "title": "Midwest Healthcare Case Competition",
         "role": "",
         "subtitle": "Pharma acquisition and product-line case · Team of four",
+        "summary": "Should a biotech acquire a struggling antithrombotic drug? We said yes, on conditions, worth about +$2.3M in modeled NPV. I built the team’s acquisition model.",
         "paragraphs": [
           "Should a biotech acquire a struggling antithrombotic drug for peripheral artery disease? We said yes, on conditions: $500K upfront plus a 5% royalty, worth about +$2.3M in modeled NPV, with quarterly gates to stop spending if demand fell short.",
           "I built the team’s acquisition model and presented the commercial strategy, the 12-month roadmap and the risk plan."

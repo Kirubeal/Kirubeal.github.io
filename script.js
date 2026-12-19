@@ -53,7 +53,17 @@
       <path class="pulse-growth" pathLength="1" d="M520 46 600 40l80 2 80-12 80-6 80-12M905.3 8.2 920 12l-12.9 8"/>
       <g class="pulse-dots"><circle cx="600" cy="40" r="4"/><circle cx="680" cy="42" r="4"/><circle cx="760" cy="30" r="4"/><circle cx="840" cy="24" r="4"/></g>
     </svg>`;
-  const SECTIONS = ["about", "harme", "projects","experience", "research", "education", "volunteer", "skills", "contact"];
+  // The site's pages. Each page shows the sections listed for it, in that order.
+  // "file" is the page's address: about.html is reached at kirubealgetahun.com/about.
+  // If you add or rename a page here, change the same list in make-pages.js too.
+  const PAGES = [
+    { id: "home", file: "index", sections: [] },
+    { id: "about", file: "about", sections: ["about", "education", "volunteer"] },
+    { id: "harme", file: "harme", sections: ["harme"] },
+    { id: "projects", file: "projects", sections: ["projects"] },
+    { id: "experience", file: "experience", sections: ["experience", "research", "skills"] },
+    { id: "contact", file: "contact", sections: ["contact"] }
+  ];
   // Edit mode only works on your own computer, never on the published site.
   const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const EDIT = LOCAL && new URLSearchParams(location.search).has("edit");
@@ -66,6 +76,56 @@
   const ext = (url) => (/^https?:/i.test(url || "") ? ' target="_blank" rel="noopener"' : "");
   const shown = (sec) => sec && (EDIT || sec.show !== false);
   const telHref = (p) => "tel:" + String(p).replace(/[^\d+]/g, "").replace(/^(\d{10})$/, "+1$1");
+
+  /* ---------- pages and the links between them ---------- */
+  const FILE = location.protocol === "file:";
+  const dec = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  const pageOf = (id) => PAGES.find((p) => p.id === id);
+  const live = (sec) => sec && sec.show !== false;
+  const pageSections = (c, pg) => pg.sections.filter((k) => shown(c[k]));
+  const pageVisible = (c, pg) => pg.id === "home" || pg.sections.some((k) => (EDIT ? c[k] : live(c[k])));
+  function pageLabel(c, pg) {
+    if (pg.id === "home") return "Home";
+    const k = pg.sections.find((x) => live(c[x])) || pg.sections[0];
+    return (c[k] && c[k].menuLabel) || pg.id;
+  }
+  function pageHref(id, o = {}) {
+    const pg = pageOf(id) || PAGES[0];
+    let u = pg.id === "home" ? (FILE ? "index.html" : "./") : pg.file + (FILE ? ".html" : "");
+    const q = [];
+    if (o.project) q.push("p=" + encodeURIComponent(o.project));
+    if (EDIT) q.push("edit");
+    if (q.length) u += "?" + q.join("&");
+    return u + (o.hash ? "#" + o.hash : "");
+  }
+  // Attributes for a link to another page of the site (clicks switch pages without a full reload).
+  const pageLink = (id, o) => `href="${esc(pageHref(id, o))}" data-page="${id}"`;
+  // Each project gets its own page: projects?p=blue-healer-value-analysis-dossier
+  const slug = (s) => String(s || "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const projectSlug = (pr, i) => slug(pr && pr.title) || "project-" + (i + 1);
+  const liveProjects = (c) => arr(c.projects && c.projects.items).map((it, i) => ({ it, i })).filter(({ it }) => EDIT || live(it));
+  const findProject = (c, key) => liveProjects(c).find(({ it, i }) => projectSlug(it, i) === key) || null;
+
+  // Which page the address bar is asking for.
+  function readRoute() {
+    const c = window.SITE_CONTENT || {};
+    if (document.body.hasAttribute("data-notfound")) return { page: "notfound", project: "", hash: "" };
+    const seg = dec(location.pathname.split("/").pop() || "").replace(/\.html?$/i, "").toLowerCase();
+    const pg = PAGES.find((p) => p.file === seg) || (seg === "" ? PAGES[0] : null);
+    const hash = dec(location.hash.slice(1));
+    let route = { page: pg ? pg.id : "notfound", project: new URLSearchParams(location.search).get("p") || "", hash };
+    // Links from when the site was one long page (…/#projects, …/#samples-2) still land in the right place.
+    if (route.page === "home" && hash) {
+      const m = /^samples-(\d+)$/.exec(hash);
+      const owner = PAGES.find((p) => p.sections.includes(hash));
+      const old = m && arr(c.projects && c.projects.items)[+m[1]];
+      if (old) route = { page: "projects", project: projectSlug(old, +m[1]), hash: "" };
+      else if (owner) route = { page: owner.id, project: "", hash: owner.sections[0] === hash ? "" : hash };
+      if (route.page !== "home" && !FILE) history.replaceState(null, "", pageHref(route.page, { project: route.project, hash: route.hash }));
+    }
+    return route;
+  }
+  let ROUTE = null;
 
   // Editable text element. In view mode empty values render nothing; in edit mode they show a placeholder.
   function T(tag, path, value, cls = "", ph = "Add text") {
@@ -96,19 +156,27 @@
     const hidden = window.SITE_CONTENT[key] && window.SITE_CONTENT[key].show === false;
     return `<section id="${key}" class="${cls}${hidden ? " ed-hidden" : ""}"${EDIT ? ` data-section="${key}"` : ""}>`;
   }
-  const head = (key, labelField, label, title) => `<div class="label-row">${ico(SEC_ICONS[key], "sec-ico")}${T("p", key + "." + labelField, label, "section-label", "Section label")}</div>${T("h2", key + ".title", title, "", "Section title")}`;
+  // Section heading. The first section on a page carries the page's main heading (h1) and a link back home.
+  const crumb = () => `<a class="crumb" ${pageLink("home")}>Home</a><span class="crumb-sep" aria-hidden="true">/</span>`;
+  const head = (key, labelField, label, title, first) => `<div class="label-row">${first ? crumb() : ""}${ico(SEC_ICONS[key], "sec-ico")}${T("p", key + "." + labelField, label, "section-label", "Section label")}</div>${T(first ? "h1" : "h2", key + ".title", title, first ? "page-title" : "", "Section title")}`;
 
   /* ---------- Side menu ---------- */
-  function renderSidebar(c) {
+  function renderSidebar(c, r) {
     const p = c.profile || {};
-    const links = SECTIONS.filter((k) => c[k] && c[k].show !== false).map((k) => `<a href="#${k}" data-section-link="${k}">${esc(c[k].menuLabel || k)}</a>`).join("");
+    const links = PAGES.filter((pg) => pageVisible(c, pg)).map((pg) => {
+      const on = pg.id === r.page;
+      // On the page you are reading, the menu also lists that page's other sections.
+      const subs = on && !r.project ? pageSections(c, pg).slice(1) : [];
+      return `<a ${pageLink(pg.id)}${on ? ' class="active" aria-current="page"' : ""}>${esc(pageLabel(c, pg))}</a>` +
+        subs.map((k) => `<a class="side-sub" href="#${k}" data-section-link="${k}">${esc(c[k].menuLabel || k)}</a>`).join("");
+    }).join("");
     return `
       <div class="side-handle" aria-hidden="true"><span></span><span></span><span></span><em>Menu</em></div>
-      <a href="#top" class="side-id">
+      <a ${pageLink("home")} class="side-id">
         ${has(p.photo) ? `<img src="${esc(p.photo)}" alt="" class="side-photo" />` : ""}
         <span class="side-name">${esc(p.name)}${has(p.credential) ? `, ${esc(p.credential)}` : ""}</span>
       </a>
-      <nav class="side-nav" aria-label="Sections"><a href="#top" data-section-link="top">Home</a>${links}</nav>
+      <nav class="side-nav" aria-label="Pages">${links}</nav>
       <div class="side-foot">
         ${has(p.resumeFile) ? `<a class="btn btn-side" href="${esc(p.resumeFile)}" download>Download resume</a>` : ""}
         <div class="side-social">
@@ -133,7 +201,7 @@
             ${arr(p.seeking).length || EDIT ? `<div class="seeking">${T("p", "profile.seekingLabel", p.seekingLabel, "seeking-label", "Text before your target roles")}${strList("ul", "li", "profile.seeking", p.seeking, "chips", "+ Add role")}</div>` : ""}
             <div class="hero-actions">
               ${has(p.resumeFile) ? `<a href="${esc(p.resumeFile)}" class="btn btn-primary" download>Download resume</a>` : ""}
-              ${c.contact && c.contact.show !== false ? `<a href="#contact" class="btn btn-ghost">Get in touch</a>` : ""}
+              ${live(c.contact) ? `<a ${pageLink("contact")} class="btn btn-ghost">Get in touch</a>` : ""}
             </div>
           </div>
           ${has(p.photo) || EDIT ? `<figure class="hero-photo">${img("profile.photo", p.photo, p.photoAlt)}${ico("steth", "hero-chip hc-med")}${ico("trend", "hero-chip hc-biz")}</figure>` : ""}
@@ -145,10 +213,13 @@
   }
 
   /* ---------- Sections ---------- */
-  function renderAbout(s) {
-    return `${sectionOpen("about", "section")}
+  // Each section renderer takes o = { first: is it the top of its page, alt: use the grey background }.
+  const secCls = (o, extra = "") => "section" + (o && o.alt ? " section-alt" : "") + (extra ? " " + extra : "");
+
+  function renderAbout(s, o = {}) {
+    return `${sectionOpen("about", secCls(o))}
       <div class="container grid-2">
-        <div>${head("about", "menuLabel", s.menuLabel, s.title)}</div>
+        <div>${head("about", "menuLabel", s.menuLabel, s.title, o.first)}</div>
         <div class="prose">
           ${strList("div", "p", "about.paragraphs", s.paragraphs, "paras", "+ Add paragraph")}
           ${T("p", "about.note", s.note, "muted", "Small note (e.g. languages)")}
@@ -164,7 +235,11 @@
     const w = pr.website || {};
     const linkItems = items(pr.links).filter(({ it }) => EDIT || (has(it.label) && has(it.url)));
     const links = linkItems.map(({ it, i: j }) => `<a class="card-link" href="${esc(it.url || "#")}"${ext(it.url)}${entry(`${P}.links.${j}`, it)}><span${EDIT ? ` data-edit="${P}.links.${j}.label" data-ph="Link text"` : ""}>${esc(it.label)}</span></a>`).join("");
-    const sampleLink = hasSamples(pr) ? `<a class="card-link" href="#samples-${i}">${esc((pr.samples && pr.samples.linkLabel) || "See the work samples ↓")}</a>` : "";
+    // Slides and key numbers live on the project's own page. (In edit mode they stay on this page, so the link points down.)
+    const sampleLabel = (pr.samples && pr.samples.linkLabel) || "See the work samples ↓";
+    const sampleLink = !hasSamples(pr) ? "" : EDIT
+      ? `<a class="card-link" href="#samples-${i}">${esc(sampleLabel)}</a>`
+      : `<a class="card-link" ${pageLink("projects", { project: projectSlug(pr, i) })}>${esc(sampleLabel.replace(/\s*↓\s*$/, "") + " →")}</a>`;
     return `
       <article${entry(P, pr, "card" + (pr.ongoing ? " card-venture" : "") + (pr.compact ? " card-compact" : ""))}>
         ${ico(pick(pr.title + " " + pr.tag, PROJECT_RULES, "chart"), "card-ico")}
@@ -205,24 +280,24 @@
       </div>`;
   }
 
-  function renderProjects(s) {
+  function renderProjects(s, o = {}) {
     const list = items(s.items);
     return `${sectionOpen("projects", "section section-alt")}
       <div class="container">
-        ${head("projects", "menuLabel", s.menuLabel, s.title)}
+        ${head("projects", "menuLabel", s.menuLabel, s.title, o.first)}
         <div class="cards${list.some(({ it }) => it.compact) ? " cards-featured" : ""}"${listAttr("projects.items", "+ Add project")}>${list.filter(({ it }) => !it.compact).map(({ it, i }) => renderProjectCard(it, i)).join("")}</div>
         ${list.some(({ it }) => it.compact) ? `
         <div class="more-projects">
           ${T("h3", "projects.moreTitle", s.moreTitle, "more-title", "Heading above the smaller cards")}
           <div class="cards cards-compact">${list.filter(({ it }) => it.compact).map(({ it, i }) => renderProjectCard(it, i)).join("")}</div>
         </div>` : ""}
-        ${list.filter(({ it }) => hasSamples(it)).map(({ it, i }) => renderSamples(it, i)).join("")}
+        ${EDIT ? list.filter(({ it }) => hasSamples(it)).map(({ it, i }) => renderSamples(it, i)).join("") : ""}
         ${EDIT ? list.filter(({ it }) => !hasSamples(it)).map(({ it, i }) => `<div class="ed-samples-empty"${listAttr(`projects.items.${i}.samples.slides`, "+ Add work samples (slides or images) for " + (it.title || "this project"))}></div>`).join("") : ""}
       </div>
     </section>`;
   }
 
-  function renderHarme(s) {
+  function renderHarme(s, o = {}) {
     const photos = items(s.photos);
     const lab = items(s.labPhotos);
     const wide = photos.length === 4;
@@ -231,7 +306,7 @@
         <div class="case-head">
           ${has(s.logo) || EDIT ? `<div class="case-logo">${img("harme.logo", s.logo, s.logoAlt)}</div>` : ""}
           <div class="case-head-text">
-            ${head("harme", "label", s.label, s.title)}
+            ${head("harme", "label", s.label, s.title, o.first)}
             ${T("p", "harme.intro", s.intro, "lede case-lede", "Intro paragraph")}
           </div>
         </div>
@@ -257,10 +332,10 @@
     </section>`;
   }
 
-  function renderExperience(s) {
-    return `${sectionOpen("experience", "section")}
+  function renderExperience(s, o = {}) {
+    return `${sectionOpen("experience", secCls(o))}
       <div class="container">
-        ${head("experience", "menuLabel", s.menuLabel, s.title)}
+        ${head("experience", "menuLabel", s.menuLabel, s.title, o.first)}
         <ol class="timeline"${listAttr("experience.items", "+ Add job")}>${items(s.items).map(({ it: e, i }) => {
           const P = "experience.items." + i;
           return `
@@ -283,10 +358,10 @@
     </section>`;
   }
 
-  function renderCards(key, s, alt, headKey, subKey, addLabel) {
-    return `${sectionOpen(key, "section" + (alt ? " section-alt" : ""))}
+  function renderCards(key, s, o, headKey, subKey, addLabel) {
+    return `${sectionOpen(key, secCls(o))}
       <div class="container">
-        ${head(key, "menuLabel", s.menuLabel, s.title)}
+        ${head(key, "menuLabel", s.menuLabel, s.title, o.first)}
         <div class="grid-2 edu"${listAttr(key + ".items", addLabel)}>${items(s.items).map(({ it, i }) => {
           const P = `${key}.items.${i}`;
           return `
@@ -302,10 +377,10 @@
     </section>`;
   }
 
-  function renderVolunteer(s) {
-    return `${sectionOpen("volunteer", "section section-volunteer")}
+  function renderVolunteer(s, o = {}) {
+    return `${sectionOpen("volunteer", secCls(o, "section-volunteer"))}
       <div class="container">
-        ${head("volunteer", "menuLabel", s.menuLabel, s.title)}
+        ${head("volunteer", "menuLabel", s.menuLabel, s.title, o.first)}
         <div class="vol-list"${listAttr("volunteer.items", "+ Add volunteer work")}>${items(s.items).map(({ it, i }) => {
           const P = "volunteer.items." + i;
           const linkItems = items(it.links).filter(({ it: l }) => EDIT || (has(l.label) && has(l.url)));
@@ -325,20 +400,20 @@
     </section>`;
   }
 
-  function renderSkills(s) {
-    return `${sectionOpen("skills", "section section-alt")}
+  function renderSkills(s, o = {}) {
+    return `${sectionOpen("skills", secCls(o))}
       <div class="container">
-        ${head("skills", "menuLabel", s.menuLabel, s.title)}
+        ${head("skills", "menuLabel", s.menuLabel, s.title, o.first)}
         <div class="skills"${listAttr("skills.groups", "+ Add skill group")}>${items(s.groups).map(({ it: g, i }) => `
           <div${entry("skills.groups." + i, g, "skill-group")}><div class="skill-head">${ico(pick(g.name, SKILL_RULES), "skill-ico")}${T("h3", `skills.groups.${i}.name`, g.name, "", "Group name")}</div>${strList("ul", "li", `skills.groups.${i}.items`, g.items, "chips", "+ Add skill")}</div>`).join("")}</div>
       </div>
     </section>`;
   }
 
-  function renderContact(s, p) {
+  function renderContact(s, p, o = {}) {
     return `${sectionOpen("contact", "section contact")}
       <div class="container">
-        ${head("contact", "menuLabel", s.menuLabel, s.title)}
+        ${head("contact", "menuLabel", s.menuLabel, s.title, o.first)}
         ${T("p", "contact.text", s.text, "lede", "Short message")}
         <div class="contact-art" aria-hidden="true">${PULSE_TO_GROWTH.replace(/pulseFade/g, "pulseFade2")}</div>
         <div class="hero-actions">
@@ -353,49 +428,273 @@
     </section>`;
   }
 
-  function renderFooter(p) {
+  /* ---------- Home: a short landing page that points to the other pages ---------- */
+  // Up to three projects ticked "Show on the home page" (or the first three if none are ticked).
+  function featuredProjects(c) {
+    const list = arr(c.projects && c.projects.items).map((it, i) => ({ it, i })).filter(({ it }) => live(it));
+    const picked = list.filter(({ it }) => it.featured);
+    return (picked.length ? picked : list).slice(0, 3);
+  }
+
+  function renderHomeCase(c) {
+    const s = c.harme;
+    if (!live(s)) return "";
+    const ph = arr(s.photos).map((it, i) => ({ it, i })).filter(({ it }) => live(it) && has(it.image))[0];
     return `
-    <div class="container footer-inner">
-      <p>© ${new Date().getFullYear()} ${esc(p.name)}${has(p.location) ? ` · ${esc(p.location)}` : ""}</p>
-      <p class="footer-links">
-        ${has(p.linkedin) ? `<a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
-        ${has(p.github) ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
-        ${has(p.email) ? `<a href="mailto:${esc(p.email)}">Email</a>` : ""}
-      </p>
+    <section class="section section-dark home-case">
+      <div class="container home-case-grid">
+        <div class="home-case-text">
+          <div class="label-row">${ico(SEC_ICONS.harme, "sec-ico")}${T("p", "harme.label", s.label, "section-label", "Section label")}</div>
+          ${T("h2", "harme.title", s.title, "", "Section title")}
+          ${T("p", "harme.intro", s.intro, "lede", "Intro paragraph")}
+          <div class="hero-actions"><a class="btn btn-gold" ${pageLink("harme")}>Read the case study →</a></div>
+        </div>
+        ${ph ? `
+        <figure class="home-case-photo">
+          ${img(`harme.photos.${ph.i}.image`, ph.it.image, ph.it.alt || ph.it.caption, 'loading="lazy" ')}
+          ${has(s.logo) ? `<img class="home-case-logo" src="${esc(s.logo)}" alt="" />` : ""}
+          ${T("figcaption", `harme.photos.${ph.i}.caption`, ph.it.caption, "", "Caption")}
+        </figure>` : ""}
+      </div>
+    </section>`;
+  }
+
+  function renderHomeWork(c) {
+    const s = c.projects;
+    const list = live(s) ? featuredProjects(c) : [];
+    if (!list.length) return "";
+    const total = arr(s.items).filter(live).length;
+    return `
+    <section class="section section-alt home-work">
+      <div class="container">
+        <div class="home-head">
+          <div>
+            <div class="label-row">${ico(SEC_ICONS.projects, "sec-ico")}${T("p", "projects.menuLabel", s.menuLabel, "section-label", "Section label")}</div>
+            ${T("h2", "projects.title", s.title, "", "Section title")}
+          </div>
+          <a class="card-link home-all" ${pageLink("projects")}>All ${total} projects →</a>
+        </div>
+        <div class="cards cards-featured home-cards">${list.map(({ it, i }) => {
+          const P = "projects.items." + i;
+          return `
+          <a class="card home-card" ${pageLink("projects", { project: projectSlug(it, i) })}>
+            ${ico(pick(it.title + " " + it.tag, PROJECT_RULES, "chart"), "card-ico")}
+            <div class="card-top">${has(it.tag) ? `<span class="tag">${esc(it.tag)}</span>` : "<span></span>"}${has(it.date) ? `<span class="card-date">${esc(it.date)}</span>` : ""}</div>
+            ${T("h3", P + ".title", it.title, "", "Project title")}
+            ${T("p", P + ".summary", has(it.summary) || EDIT ? it.summary : it.subtitle, "", "One-line summary for the home page")}
+            <span class="card-link">View project →</span>
+          </a>`;
+        }).join("")}</div>
+        ${EDIT ? '<p class="ed-hint">These three cards are the projects ticked “Show on the home page” (Projects page → hover a project → Details).</p>' : ""}
+      </div>
+    </section>`;
+  }
+
+  // Two large links to the pages that have no preview of their own on the home page.
+  function renderHomeDoors(c) {
+    const doors = ["about", "experience"].map(pageOf).filter((pg) => pg.sections.some((k) => live(c[k]))).map((pg) => {
+      const keys = pg.sections.filter((k) => live(c[k]));
+      const first = c[keys[0]];
+      return `
+        <a class="door" ${pageLink(pg.id)}>
+          <span class="label-row">${ico(SEC_ICONS[keys[0]], "sec-ico")}<span class="section-label">${esc(pageLabel(c, pg))}</span></span>
+          <strong>${esc(first.title)}</strong>
+          ${keys.length > 1 ? `<ul class="chips">${keys.slice(1).map((k) => `<li>${esc(c[k].menuLabel || k)}</li>`).join("")}</ul>` : ""}
+          <span class="card-link">Read more →</span>
+        </a>`;
+    }).join("");
+    return doors ? `<section class="section home-doors" aria-label="More about me"><div class="container"><div class="doors">${doors}</div></div></section>` : "";
+  }
+
+  function renderHome(c) {
+    return renderHero(c) + renderHomeCase(c) + renderHomeWork(c) + renderHomeDoors(c) + renderCta(c, { page: "home" });
+  }
+
+  /* ---------- A project's own page: the write-up, then its numbers and slides ---------- */
+  function renderProjectPage(c, pr, i) {
+    const P = "projects.items." + i;
+    const w = pr.website || {};
+    const linkItems = items(pr.links).filter(({ it }) => EDIT || (has(it.label) && has(it.url)));
+    const links = linkItems.map(({ it, i: j }) => `<a class="card-link" href="${esc(it.url || "#")}"${ext(it.url)}><span${EDIT ? ` data-edit="${P}.links.${j}.label" data-ph="Link text"` : ""}>${esc(it.label)}</span></a>`).join("");
+    const shot = has(w.screenshot);
+    return `
+    <section class="section project-page">
+      <div class="container">
+        <a class="back-link" ${pageLink("projects")}>← All projects</a>
+        <div class="project-head">
+          ${ico(pick(pr.title + " " + pr.tag, PROJECT_RULES, "chart"), "card-ico")}
+          <div class="card-top">
+            ${has(pr.tag) || EDIT ? `<span class="tag${pr.ongoing ? " tag-live" : ""}">${pr.ongoing ? '<span class="dot"></span>' : ""}<span${EDIT ? ` data-edit="${P}.tag" data-ph="Tag"` : ""}>${esc(pr.tag)}</span></span>` : ""}
+            ${T("span", P + ".date", pr.date, "card-date", "Dates")}
+          </div>
+          ${T("h1", P + ".title", pr.title, "page-title", "Project title")}
+          ${T("p", P + ".role", pr.role, "tl-role card-role", "Your role (optional)")}
+          ${T("p", P + ".subtitle", pr.subtitle, "card-client", "Client · course (optional)")}
+        </div>
+        <div class="project-grid${shot ? "" : " solo"}">
+          <div class="project-text">
+            ${strList("div", "p", P + ".paragraphs", pr.paragraphs, "paras", "+ Add paragraph")}
+            ${strList("ul", "li", P + ".chips", pr.chips, "chips", "+ Add tag")}
+            ${links ? `<div class="card-links">${links}</div>` : ""}
+          </div>
+          ${shot ? `
+          <a class="site-preview" href="${esc(w.url || "#")}"${ext(w.url)}>
+            <span class="browser-bar"><i></i><i></i><i></i><span class="browser-url">${esc(w.label || w.url)}</span></span>
+            ${img(P + ".website.screenshot", w.screenshot, w.alt, 'loading="lazy" ')}
+          </a>` : ""}
+        </div>
+        ${hasSamples(pr) ? renderSamples(pr, i) : ""}
+      </div>
+    </section>`;
+  }
+
+  /* ---------- Bottom of every page: a way to get in touch, and the next page ---------- */
+  function renderCta(c, r) {
+    const s = c.contact;
+    if (!live(s)) return "";
+    const p = c.profile || {};
+    const order = PAGES.filter((pg) => pg.id !== "home" && pg.id !== "contact" && pg.sections.some((k) => live(c[k])));
+    const at = order.findIndex((pg) => pg.id === r.page);
+    const next = r.project ? null : at >= 0 ? order[at + 1] : null;
+    const second = r.project ? `<a class="btn btn-ghost" ${pageLink("projects")}>← All projects</a>`
+      : next ? `<a class="btn btn-ghost" ${pageLink(next.id)}>Next: ${esc(pageLabel(c, next))} →</a>`
+      : has(p.resumeFile) ? `<a class="btn btn-ghost" href="${esc(p.resumeFile)}" download>Download resume</a>` : "";
+    return `
+    <section class="cta-band" aria-label="Get in touch">
+      <div class="container cta-inner">
+        <div class="cta-text">
+          ${T("h2", "contact.title", s.title, "", "Section title")}
+          ${T("p", "contact.text", s.text, "", "Short message")}
+        </div>
+        <div class="cta-actions"><a class="btn btn-primary" ${pageLink("contact")}>Get in touch</a>${second}</div>
+      </div>
+    </section>`;
+  }
+
+  function renderNotFound() {
+    return `
+    <section class="section notfound">
+      <div class="container">
+        <p class="section-label">Page not found</p>
+        <h1 class="page-title">That page isn’t here</h1>
+        <p class="lede">The link may be old or mistyped. Everything on this site is one click from the home page.</p>
+        <div class="hero-actions"><a class="btn btn-primary" ${pageLink("home")}>Go to the home page</a></div>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- One page of the site ---------- */
+  const RENDER = {
+    about: (c, o) => renderAbout(c.about, o),
+    education: (c, o) => renderCards("education", c.education, o, "school", "degree", "+ Add education entry"),
+    volunteer: (c, o) => renderVolunteer(c.volunteer, o),
+    harme: (c, o) => renderHarme(c.harme, o),
+    projects: (c, o) => renderProjects(c.projects, o),
+    experience: (c, o) => renderExperience(c.experience, o),
+    research: (c, o) => renderCards("research", c.research, o, "title", "role", "+ Add research entry"),
+    skills: (c, o) => renderSkills(c.skills, o),
+    contact: (c, o) => renderContact(c.contact, c.profile || {}, o)
+  };
+  function renderPage(c, r) {
+    if (r.page === "home") return renderHome(c);
+    const pg = pageOf(r.page);
+    if (!pg) return renderNotFound();
+    if (r.page === "projects" && r.project && shown(c.projects)) {
+      const hit = findProject(c, r.project);
+      if (hit) return renderProjectPage(c, hit.it, hit.i) + renderCta(c, r);
+    }
+    const keys = pageSections(c, pg);
+    if (!keys.length) return renderNotFound();
+    return keys.map((k, n) => RENDER[k](c, { first: n === 0, alt: n % 2 === 1 })).join("") + (r.page === "contact" ? "" : renderCta(c, { page: r.page }));
+  }
+
+  function renderFooter(c) {
+    const p = c.profile || {};
+    return `
+    <div class="container">
+      <nav class="footer-nav" aria-label="Pages">${PAGES.filter((pg) => pageVisible(c, pg)).map((pg) => `<a ${pageLink(pg.id)}>${esc(pageLabel(c, pg))}</a>`).join("")}</nav>
+      <div class="footer-inner">
+        <p>© ${new Date().getFullYear()} ${esc(p.name)}${has(p.location) ? ` · ${esc(p.location)}` : ""}</p>
+        <p class="footer-links">
+          ${has(p.linkedin) ? `<a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : ""}
+          ${has(p.github) ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
+          ${has(p.email) ? `<a href="mailto:${esc(p.email)}">Email</a>` : ""}
+        </p>
+      </div>
     </div>`;
   }
 
   /* ---------- behaviors ---------- */
+  // In the side menu, mark the section of this page that is on screen.
   function highlightCurrent() {
     const line = window.innerHeight * 0.35;
-    let current = "top";
+    let current = "";
     document.querySelectorAll("main > section[id]").forEach((s) => { if (s.getBoundingClientRect().top <= line) current = s.id; });
-    document.querySelectorAll(".side-nav a").forEach((a) => a.classList.toggle("active", a.dataset.sectionLink === current));
+    document.querySelectorAll(".side-nav a[data-section-link]").forEach((a) => a.classList.toggle("sub-active", a.dataset.sectionLink === current));
   }
   window.addEventListener("scroll", highlightCurrent, { passive: true });
   window.addEventListener("hashchange", highlightCurrent);
 
+  const CANON = document.querySelector('link[rel="canonical"]');
+  const ORIGIN = CANON ? new URL(CANON.href).origin : location.origin;
+  let editFab = null;
+
+  // Draws the page the address bar is on. (Edit mode calls this again after every change.)
   function render(content) {
     const c = content || {};
     if (content) window.SITE_CONTENT = content;
     const p = c.profile || {};
-    document.getElementById("sidebar").innerHTML = renderSidebar(c);
-    const parts = [renderHero(c)];
-    if (shown(c.about)) parts.push(renderAbout(c.about));
-    if (shown(c.harme)) parts.push(renderHarme(c.harme));
-    if (shown(c.projects)) parts.push(renderProjects(c.projects));
-    if (shown(c.experience)) parts.push(renderExperience(c.experience));
-    if (shown(c.research)) parts.push(renderCards("research", c.research, true, "title", "role", "+ Add research entry"));
-    if (shown(c.education)) parts.push(renderCards("education", c.education, false, "school", "degree", "+ Add education entry"));
-    if (shown(c.volunteer)) parts.push(renderVolunteer(c.volunteer));
-    if (shown(c.skills)) parts.push(renderSkills(c.skills));
-    if (shown(c.contact)) parts.push(renderContact(c.contact, p));
-    document.getElementById("main").innerHTML = parts.join("");
-    document.getElementById("footer").innerHTML = renderFooter(p);
-    if (has(p.name)) document.title = `${p.name}${has(p.credential) ? ", " + p.credential : ""} | Portfolio`;
+    const r = ROUTE || (ROUTE = readRoute());
+    const pg = pageOf(r.page);
+    const proj = r.page === "projects" && r.project ? findProject(c, r.project) : null;
+    document.body.dataset.page = r.page;
+    document.getElementById("sidebar").innerHTML = renderSidebar(c, r);
+    document.getElementById("main").innerHTML = renderPage(c, r);
+    document.getElementById("footer").innerHTML = renderFooter(c);
+    if (has(p.name)) {
+      const who = `${p.name}${has(p.credential) ? ", " + p.credential : ""}`;
+      document.title = r.page === "home" ? `${who} | Portfolio` : `${proj ? proj.it.title : pg ? pageLabel(c, pg) : "Page not found"} | ${who}`;
+    }
+    if (CANON && pg) CANON.href = ORIGIN + "/" + (pg.id === "home" ? "" : pg.file) + (proj ? "?p=" + encodeURIComponent(r.project) : "");
+    if (editFab) editFab.href = location.pathname + (proj ? "?p=" + encodeURIComponent(r.project) + "&edit" : "?edit");
     highlightCurrent();
     if (EDIT && window.__decorateEditor) window.__decorateEditor();
   }
+
+  /* ---------- moving between pages without reloading ---------- */
+  function showRoute(y) {
+    ROUTE = readRoute();
+    render(window.SITE_CONTENT);
+    document.body.classList.remove("menu-open");
+    const main = document.getElementById("main");
+    const place = () => {
+      const target = ROUTE.hash && document.getElementById(ROUTE.hash);
+      if (typeof y === "number") window.scrollTo(0, y);
+      else if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+    };
+    place();
+    if (typeof y === "number") requestAnimationFrame(place); // Back/Forward: return to where the reader was
+    main.classList.remove("page-enter");
+    void main.offsetWidth;
+    main.classList.add("page-enter");
+    main.focus({ preventScroll: true });
+  }
+  function navigate(href) {
+    const url = new URL(href, location.href);
+    if (FILE || url.origin !== location.origin) { location.href = url.href; return; }
+    const to = url.pathname + url.search + url.hash;
+    if (to !== location.pathname + location.search + location.hash) {
+      history.replaceState({ y: window.scrollY }, ""); // remember how far down this page the reader was
+      history.pushState(null, "", to);
+    }
+    showRoute();
+  }
+  window.addEventListener("popstate", (e) => {
+    const next = readRoute();
+    if (ROUTE && next.page === ROUTE.page && next.project === ROUTE.project) { ROUTE = next; return; } // same page, another section
+    showRoute(e.state && typeof e.state.y === "number" ? e.state.y : null);
+  });
 
   /* ---------- clicks: lightbox and mobile menu ---------- */
   document.addEventListener("click", (e) => {
@@ -404,6 +703,13 @@
     // Let the hover menu close once the mouse leaves (a focused link would keep it open)
     const sideLink = e.target.closest(".sidebar a");
     if (sideLink && !sideLink.hasAttribute("download")) setTimeout(() => sideLink.blur(), 0);
+    // Links to other pages of the site: switch page in place. (In edit mode only the side menu does this; other links are for typing in.)
+    const pl = e.target.closest("a[data-page]");
+    if (pl && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      navigate(pl.getAttribute("href"));
+      return;
+    }
     if (EDIT) return; // in edit mode, clicks edit instead of opening images
     const btn = e.target.closest(".sample-open");
     const lightbox = document.querySelector(".lightbox");
@@ -427,10 +733,11 @@
   const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if (local && !EDIT) {
     const a = document.createElement("a");
-    a.href = location.pathname + "?edit";
+    a.href = location.pathname + (ROUTE && ROUTE.project ? "?p=" + encodeURIComponent(ROUTE.project) + "&edit" : "?edit");
     a.className = "ed-fab";
     a.textContent = "✎ Edit this page";
     document.body.append(a);
+    editFab = a; // render() keeps its address on the current page
   }
   if (EDIT) {
     const s = document.createElement("script");

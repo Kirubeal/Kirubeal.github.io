@@ -662,3 +662,116 @@ body.editing section[data-section] { position: relative; }
 @media (max-width: 900px) {
   .vol-item { grid-template-columns: 1fr; gap: 20px; padding: 18px; }
 }
+
+/* =========================================================
+   Pages: Home, About, the clinic case study, Projects (and a
+   page per project), Experience and Contact
+   ========================================================= */
+/* Short pages still push the footer to the bottom of the window */
+.site { min-height: 100vh; display: flex; flex-direction: column; }
+.site > main { flex: 1 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: pageIn .28s ease-out; }
+}
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } }
+
+/* The main heading of an inner page (the first section's title) */
+h1.page-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); max-width: 24ch; margin-bottom: 40px; }
+.section .page-title::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 14px; border-radius: 3px; background: linear-gradient(90deg, var(--gold), rgba(212,167,44,0)); }
+.contact .page-title { margin-bottom: 0; }
+.crumb { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.crumb:hover { color: var(--accent); text-decoration: underline; }
+.crumb-sep { color: #b6c0cf; margin-right: 2px; }
+.section-dark .crumb, .contact .crumb { color: #9fb0cc; }
+.section-dark .crumb:hover, .contact .crumb:hover { color: var(--gold); }
+.section-dark .crumb-sep, .contact .crumb-sep { color: #4a639a; }
+.section:not(.section-alt) .skill-group .chips li { background: var(--bg-alt); }
+.section:not(.section-alt) .skill-ico { background: var(--accent-soft); border-color: transparent; }
+
+/* Side menu: the sections of the page you are on */
+.side-nav a.side-sub { position: relative; font-size: .9rem; padding: 5px 12px 5px 30px; color: #9fb0cc; }
+.side-nav a.side-sub::before { content: ""; position: absolute; left: 15px; top: 50%; width: 7px; height: 1px; background: currentColor; }
+.side-nav a.side-sub.sub-active { color: #fff; }
+
+/* Home: case study preview */
+.home-case-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+.home-case h2 { margin-bottom: 24px; }
+.home-case .lede { margin-top: 0; }
+.btn-gold { background: var(--gold); color: #081a42; font-weight: 600; }
+.btn-gold:hover { background: #e6bd45; }
+.home-case-photo { margin: 0; position: relative; }
+.home-case-photo > img:first-child { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); border: 1px solid #1d3b7a; }
+.home-case-logo { position: absolute; left: -24px; top: -24px; width: 84px; height: 84px; object-fit: contain; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--gold), 0 14px 28px -12px rgba(0, 0, 0, .6); }
+.home-case-photo figcaption { margin-top: 10px; font-size: .88rem; color: #c8d3e2; }
+
+/* Home: three projects */
+.home-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 40px; }
+.home-head h2 { margin-bottom: 0; }
+.home-all { white-space: nowrap; padding-bottom: 4px; }
+a.card { text-decoration: none; color: inherit; }
+.home-card h3 { font-size: 1.3rem; }
+.home-card .card-link { margin-top: auto; padding-top: 8px; }
+.home-card:hover .card-link { text-decoration: underline; }
+
+/* Home: links to About and Experience */
+.home-doors { padding: 72px 0; }
+.doors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.door {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  padding: 32px; text-decoration: none; color: inherit; background: #fff;
+  border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--gold)); }
+.door:hover { border-color: #c3cfdd; box-shadow: 0 10px 30px -18px rgba(10, 42, 107, .35); transform: translateY(-2px); }
+.door .label-row { margin-bottom: 0; }
+.door strong { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+.door .card-link { margin-top: auto; padding-top: 8px; }
+.door:hover .card-link { text-decoration: underline; }
+
+/* Bottom of each page: get in touch, or go to the next page */
+.cta-band { padding: 56px 0; background: linear-gradient(180deg, var(--bg-alt), var(--accent-soft)); border-top: 1px solid var(--line); }
+.cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; }
+.cta-text { flex: 1 1 420px; }
+.cta-text h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: 8px; max-width: none; }
+.cta-text p { color: var(--ink-soft); max-width: 62ch; }
+.cta-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* A project's own page */
+.back-link { display: inline-block; margin-bottom: 28px; color: var(--accent); font-weight: 500; font-size: .95rem; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.project-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.project-head .card-top { justify-content: flex-start; gap: 14px; margin: 6px 0 0; }
+.project-head .page-title { max-width: 28ch; margin-bottom: 6px; }
+.project-head .tl-role, .project-head .card-client { margin: 0; }
+.project-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; margin-top: 32px; }
+.project-grid.solo { grid-template-columns: minmax(0, 74ch); }
+.project-text .paras p { color: var(--ink-soft); }
+.project-text .paras p + p { margin-top: 14px; }
+.project-text .chips { margin-top: 22px; }
+.project-text .card-links { margin-top: 20px; }
+.project-grid .site-preview { margin-top: 0; }
+.project-page .samples-grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+
+/* Contact and "page not found" fill the window instead of sitting at the top */
+body[data-page="contact"] .site > main, body[data-page="notfound"] .site > main { display: flex; flex-direction: column; }
+body[data-page="contact"] .contact, .notfound { flex: 1; display: flex; align-items: center; }
+body[data-page="contact"] .contact > .container, .notfound > .container { width: 100%; }
+
+/* Footer: links to every page */
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #1a3470; }
+.footer-nav a { color: #c8d3e2; text-decoration: none; font-size: .95rem; }
+.footer-nav a:hover { color: #d4a72c; }
+
+@media (max-width: 900px) {
+  .home-case-grid, .doors, .project-grid { grid-template-columns: 1fr; }
+  .home-case-grid { gap: 40px; }
+  .home-case-logo { left: 12px; top: -20px; width: 64px; height: 64px; }
+  .home-doors { padding: 56px 0; }
+  .door { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .case-head .page-title { grid-column: 2; margin: 0; }
+  .case-head .crumb, .case-head .crumb-sep { display: none; }
+  .project-page .samples-grid { grid-template-columns: 1fr; }
+  .cta-band { padding: 44px 0; }
+}
