@@ -775,3 +775,29 @@ body[data-page="contact"] .contact > .container, .notfound > .container { width:
   .project-page .samples-grid { grid-template-columns: 1fr; }
   .cta-band { padding: 44px 0; }
 }
+
+/* =====================================================================
+   Project write-up in three parts (the situation, what I did, the
+   outcome), and "Why the MBA" on the About page.
+   ===================================================================== */
+.sco { display: grid; gap: 28px; counter-reset: sco; }
+.sco-block { position: relative; padding-left: 52px; counter-increment: sco; }
+.sco-block::before {
+  content: counter(sco); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent); font-size: .9rem; font-weight: 600; display: grid; place-items: center;
+}
+.sco-outcome::before { background: var(--accent); color: #fff; }
+.sco-block h2 {
+  font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.4;
+  color: var(--accent); margin: 8px 0 8px; max-width: none;
+}
+.sco-block p { color: var(--ink-soft); }
+.sco + .chips { margin-top: 26px; }
+
+.about-why { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--line); }
+.about-why-title { font-size: 1.4rem; margin-bottom: 14px; max-width: none; }
+.about-why + .muted { margin-top: 24px; }
+
+@media (max-width: 600px) {
+  .sco-block { padding-left: 46px; }
+}

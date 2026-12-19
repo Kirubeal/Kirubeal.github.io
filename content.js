@@ -43,8 +43,12 @@ window.SITE_CONTENT = {
     "title": "Physician-entrepreneur on the business side of care",
     "paragraphs": [
       "I trained as a doctor at Jimma University in Ethiopia and spent 4.5 years in clinical practice and healthcare management: in private clinics in Addis Ababa and rural Hasasa, then running emergency operations at Ginnir General Hospital. Along the way I saw how independent practices actually run (staffing, supplies, pricing and patient flow) and why a model that works in the city often breaks down in a rural town.",
-      "In 2023 I put that to work and founded Harme Medium Clinic, which I ran for three years (see the clinic case study).",
-      "At Johns Hopkins I'm adding formal training in public health and business, and using it on a cost-effectiveness model for a medical device startup, plus a pharma launch plan and an acquisition valuation in case competitions. My focus is healthcare strategy, market access and HEOR, from US health systems to global health."
+      "In 2023 I put that to work and founded Harme Medium Clinic, which I ran for three years (see the clinic case study)."
+    ],
+    "whyTitle": "Why the MBA",
+    "whyParagraphs": [
+      "What interested me more and more as a doctor was the business behind the care: whether a community will pay for a service, and what it should cost. At Harme I answered those questions with no business training. Asking the community first got the first site right. For the second, I assumed what worked in one town would work in the next, and when it underperformed I had to restaff and reprice it.",
+      "I made those calls largely on instinct. I chose the MBA to learn to make them with evidence, with finance and strategy at Carey alongside public health at the Bloomberg School. I'm already using both: a cost-effectiveness model for a medical device startup, plus a pharma launch plan and an acquisition valuation in case competitions. My focus is healthcare strategy, market access and HEOR, from US health systems to global health."
     ],
     "note": "Languages: English, Amharic (native), Afan Oromo."
   },
@@ -69,6 +73,9 @@ window.SITE_CONTENT = {
           "Built for rural Ethiopian clinics, where patient records are on paper and lab results often arrive after the patient has left. Avinah is an EHR with diagnostic support, designed to run offline on ordinary phones, and is now in pilot.",
           "I lead market research and partner sourcing: which health systems to approach and how to prove value in the pilot. It’s a team effort with Johns Hopkins colleagues; a Carey teammate leads the technology."
         ],
+        "situation": "",
+        "contribution": "",
+        "outcome": "",
         "chips": [
           "Digital health",
           "Market research",
@@ -110,6 +117,9 @@ window.SITE_CONTENT = {
           "Hemophilia is about as common in Black, White and Hispanic men, yet death certificates record it more often for Black men. The study asks how much of that gap county-level access explains: income, insurance, hematologist supply, distance to a hemophilia treatment center, rurality and Medicaid expansion.",
           "I built the data pipeline in R: 3,134 counties grouped on each access measure from 11 public sources, and deaths and population pulled from CDC WONDER for 79 county groups through scripted, checked queries. The code and data are public; the analysis will follow once the dataset has been reviewed."
         ],
+        "situation": "",
+        "contribution": "",
+        "outcome": "",
         "chips": [
           "Epidemiology",
           "R",
@@ -151,6 +161,9 @@ window.SITE_CONTENT = {
           "Blue Healer’s implant aims to save the limbs of patients with chronic limb-threatening ischemia who would otherwise face amputation (about 150,000 non-traumatic lower-limb amputations a year in the US).",
           "My Monte Carlo model showed the implant saving money against amputation, with +0.83 QALYs and +$83,708 net monetary benefit per patient (modeled estimates, Medicare basis), but not against rival devices. That insight drove our repricing advice. I also built the financial projections and competitor pricing for the dossier, which the startup now uses."
         ],
+        "situation": "Blue Healer, a Johns Hopkins-affiliated medtech startup, has an implant that aims to save the limbs of patients with chronic limb-threatening ischemia who would otherwise face amputation (about 150,000 non-traumatic lower-limb amputations a year in the US). Hospitals decide whether to buy a new device through a value analysis committee, which weighs its clinical and financial case. Our Carey team built that case for the startup as a value analysis dossier.",
+        "contribution": "I delivered the commercial case: the cost-effectiveness analysis, the financial projections and the competitor pricing. For the cost-effectiveness analysis I built a Monte Carlo model that compared the implant with amputation and with rival devices over three years, running 20,000 draws across six treatment pathways on Medicare payment rates. I also built a decision tree that helps the startup focus on the health systems most likely to adopt the device.",
+        "outcome": "My model showed the implant saving money against amputation, with +0.83 QALYs and +$83,708 net monetary benefit per patient (modeled estimates, Medicare basis), but not against rival devices. That gap changed our advice: we recommended repricing the implant so it can compete with those devices. The startup now uses the dossier.",
         "chips": [
           "Monte Carlo",
           "Cost-effectiveness",
@@ -222,6 +235,9 @@ window.SITE_CONTENT = {
           "WELI, the society's Women's Empowerment and Leadership Initiative, runs a mentorship program for pediatric anesthesiologists. I'm project manager for a five-person team building its growth strategy.",
           "I lead the distribution-channel analysis: how WELI recruits members and delivers its program. I also designed and launched the non-member survey."
         ],
+        "situation": "",
+        "contribution": "",
+        "outcome": "",
         "chips": [
           "Project management",
           "Survey design",
@@ -265,6 +281,9 @@ window.SITE_CONTENT = {
         "paragraphs": [
           "GlowMatch matches people with beauty products based on their skin, hair, lifestyle and budget. Our team launched the beta site. I ran the competitor and SWOT analysis behind its positioning."
         ],
+        "situation": "",
+        "contribution": "",
+        "outcome": "",
         "chips": [
           "Competitive analysis",
           "SWOT",
@@ -305,6 +324,9 @@ window.SITE_CONTENT = {
           "Ten months before the FDA decision, how should Medical Affairs win 14 of 20 priority health systems and 18 of 20 payers within a year of launch? We recommended a tiered, payer-weighted launch.",
           "Why payers: the hospital goal was nearly safe (met in 98% of simulated launches), but the payer goal was met in only 26%, so payer coverage would decide the launch. I built that simulation (20,000 launches per plan) and the hypothesis tree that structured our analysis."
         ],
+        "situation": "",
+        "contribution": "",
+        "outcome": "",
         "chips": [
           "Market access",
           "Payer strategy",
@@ -371,6 +393,9 @@ window.SITE_CONTENT = {
           "Should a biotech acquire a struggling antithrombotic drug for peripheral artery disease? We said yes, on conditions: $500K upfront plus a 5% royalty, worth about +$2.3M in modeled NPV, with quarterly gates to stop spending if demand fell short.",
           "I built the team’s acquisition model and presented the commercial strategy, the 12-month roadmap and the risk plan."
         ],
+        "situation": "",
+        "contribution": "",
+        "outcome": "",
         "chips": [
           "Deal valuation",
           "NPV & scenarios",

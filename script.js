@@ -217,11 +217,14 @@
   const secCls = (o, extra = "") => "section" + (o && o.alt ? " section-alt" : "") + (extra ? " " + extra : "");
 
   function renderAbout(s, o = {}) {
+    // "Why the MBA" sits under the background paragraphs, with its own heading (about#why-mba links straight to it).
+    const why = has(s.whyTitle) || arr(s.whyParagraphs).some(has) || EDIT;
     return `${sectionOpen("about", secCls(o))}
       <div class="container grid-2">
         <div>${head("about", "menuLabel", s.menuLabel, s.title, o.first)}</div>
         <div class="prose">
           ${strList("div", "p", "about.paragraphs", s.paragraphs, "paras", "+ Add paragraph")}
+          ${why ? `<div id="why-mba" class="about-why">${T("h2", "about.whyTitle", s.whyTitle, "about-why-title", "Heading, e.g. Why the MBA")}${strList("div", "p", "about.whyParagraphs", s.whyParagraphs, "paras", "+ Add paragraph")}</div>` : ""}
           ${T("p", "about.note", s.note, "muted", "Small note (e.g. languages)")}
         </div>
       </div>
@@ -511,12 +514,21 @@
   }
 
   /* ---------- A project's own page: the write-up, then its numbers and slides ---------- */
+  // The three parts of a project write-up: field name, heading on the page, hint shown in edit mode.
+  const PROJECT_PARTS = [
+    ["situation", "The situation", "The problem, and who had it"],
+    ["contribution", "What I did", "Your own part: what you built, led or decided"],
+    ["outcome", "Outcome and impact", "What happened, and what your part changed"]
+  ];
   function renderProjectPage(c, pr, i) {
     const P = "projects.items." + i;
     const w = pr.website || {};
     const linkItems = items(pr.links).filter(({ it }) => EDIT || (has(it.label) && has(it.url)));
     const links = linkItems.map(({ it, i: j }) => `<a class="card-link" href="${esc(it.url || "#")}"${ext(it.url)}><span${EDIT ? ` data-edit="${P}.links.${j}.label" data-ph="Link text"` : ""}>${esc(it.label)}</span></a>`).join("");
     const shot = has(w.screenshot);
+    // A project can be told in three parts. When any part is filled in, they replace the card paragraphs on this page.
+    const told = PROJECT_PARTS.some(([k]) => has(pr[k]));
+    const parts = told || EDIT ? `<div class="sco">${PROJECT_PARTS.map(([k, label, ph]) => (has(pr[k]) || EDIT ? `<div class="sco-block sco-${k}"><h2>${label}</h2>${T("p", `${P}.${k}`, pr[k], "", ph)}</div>` : "")).join("")}</div>` : "";
     return `
     <section class="section project-page">
       <div class="container">
@@ -533,7 +545,9 @@
         </div>
         <div class="project-grid${shot ? "" : " solo"}">
           <div class="project-text">
-            ${strList("div", "p", P + ".paragraphs", pr.paragraphs, "paras", "+ Add paragraph")}
+            ${parts}
+            ${EDIT ? `<p class="muted ed-hint">Shorter text for this project’s card on the Projects page (only you see this note):</p>` : ""}
+            ${told && !EDIT ? "" : strList("div", "p", P + ".paragraphs", pr.paragraphs, "paras", "+ Add paragraph")}
             ${strList("ul", "li", P + ".chips", pr.chips, "chips", "+ Add tag")}
             ${links ? `<div class="card-links">${links}</div>` : ""}
           </div>
